@@ -1,4 +1,7 @@
 # [Lyons Psychological Services](https://www.lyonspsychologicalservices.com/)
+
+[![Deploy to xmit](https://github.com/adamdjbrett/lyons-1/actions/workflows/xmit-deploy.yml/badge.svg?branch=master)](https://github.com/adamdjbrett/lyons-1/actions/workflows/xmit-deploy.yml)
+
 [![Netlify Status](https://api.netlify.com/api/v1/badges/16d7c57f-2916-4e1e-b9b7-54be28cc7451/deploy-status)](https://app.netlify.com/sites/lyons-1/deploys)
 
 Rebuild with eleventy V.3.1.2
@@ -66,3 +69,5 @@ Need Help ?? Or Have project to work with me ??
 Contact Me
 + adamdjbrett.com
 + info@adamdjbrett.com
+
+Thanks to [xmit.co](https://xmit.co) for hosting.
