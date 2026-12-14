@@ -5,10 +5,20 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 site=https://lyonsbehavioralservices.com
 
+# Cloudflare sometimes challenges Actions runners. Keep public redirect
+# assertions mandatory. For challenged content, verify the TLS origin separately.
+used_origin=false
 check_url() {
   local url=$1 expected=$2 actual status
-  if actual=$(curl -sS --connect-timeout 5 --max-time 10 -o "$work/body" \
+  if actual=$(curl -sS -D "$work/headers" --connect-timeout 5 --max-time 10 -o "$work/body" \
     -w '%{http_code} %{redirect_url}' "$url"); then
+    if [[ "$actual" == '403 ' && "$url" == "$site/"* && "${GITHUB_ACTIONS:-}" == true ]] &&
+       grep -iq '^cf-ray:' "$work/headers"; then
+      used_origin=true
+      echo "::warning::Cloudflare returned 403 for $url on this runner. Checking xmit directly. Verify public access separately."
+      actual=$(curl -sS --connect-to "lyonsbehavioralservices.com:443:268.xmit.co:443" \
+        --connect-timeout 5 --max-time 10 -o "$work/body" -w '%{http_code} %{redirect_url}' "$url") || return 1
+    fi
     if [[ "$actual" != "$expected" ]]; then
       echo "$url returned $actual (expected $expected)"
       return 1
@@ -36,8 +46,8 @@ verify() {
 }
 
 for attempt in {1..12}; do
-  if verify; then
-    echo "Verified $site and public routing."
+  if verify "$@"; then
+    echo "Site checks passed. Used origin fallback: $used_origin"
     exit 0
   fi
   if (( attempt < 12 )); then sleep 10; fi
