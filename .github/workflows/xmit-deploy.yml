@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      SITE_URL: https://www.lyonspsychologicalservices.com
+      SITE_URL: https://lyonsbehavioralservices.com
       XMIT_TEAM: ${{ vars.XMIT_TEAM }}
     steps:
       - uses: actions/checkout@v7
@@ -49,6 +49,10 @@ jobs:
           test -s _site/404.html
           # The old host keeps its editor during migration. Only Pages CMS is served on xmit.
           rm -rf -- _site/admin
+          if grep -rilEI '(https?:)?//(www[.])?(lyonspsychologicalservices[.]com|lyons[.]chat|www[.]lyonsbehavioralservices[.]com)(/|[^[:alnum:].]|$)' _site; then
+            echo "::error::A page links to a retired Lyons host"
+            exit 1
+          fi
           cp .github/xmit.toml _site/xmit.toml
           python3 -c 'import tomllib; tomllib.load(open("_site/xmit.toml", "rb"))'
       - name: Deploy verified output

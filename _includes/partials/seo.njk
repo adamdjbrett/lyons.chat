@@ -18,7 +18,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="lyons.chat" />
+<meta name="apple-mobile-web-app-title" content="{{metadata.title}}" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="author" content="{{metadata.author.name}}">
 <meta content="{{metadata.metasocial.facebook}}" property="facebook:author">
@@ -46,7 +46,7 @@
       "@context": "https://schema.org/",
       "@type": "WebSite",
       "name": "Lyons Psychological Services, PLLC",
-      "url": "https://www.lyonspsychologicalservices.com/",
+      "url": "{{metadata.url}}/",
       "potentialAction": {
         "@type": "SearchAction",
         "target": "{search_term_string}",
@@ -60,8 +60,8 @@
     "@context": "https://schema.org/",
     "@type": "Person",
     "name": "Montgomery Lyons",
-    "url": "https://www.lyonspsychologicalservices.com/",
-    "image": "https://www.lyonspsychologicalservices.com/assetsteam/lyons-linkedin.jpg",
+    "url": "{{metadata.url}}/",
+    "image": "{{metadata.url}}/assets/img/team/lyons-linkedin.jpg",
     "sameAs": [
     "https://www.linkedin.com/in/montgomery-lyons-psy-d-69b034199/",
     "https://www.psychologytoday.com/us/therapists/montgomery-lyons-ithaca-ny/969384"
@@ -69,7 +69,7 @@
     "jobTitle": "Clinical Psychologist",
     "worksFor": {
       "@type": "Organization",
-      "name": "https://www.lyonspsychologicalservices.com/"
+      "name": "Lyons Psychological Services, PLLC"
     }
   }
   </script>
@@ -79,9 +79,9 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Lyons Psychological Services, PLLC",
-    "image": "https://www.lyonspsychologicalservices.com/assetsLyons-Psychological-Services-PLLC.png",
+    "image": "{{metadata.url}}/assets/img/Lyons-Psychological-Services-PLLC.png",
     "@id": "",
-    "url": "https://www.lyonspsychologicalservices.com/",
+    "url": "{{metadata.url}}/",
     "telephone": "+16072808241",
     "address": {
       "@type": "PostalAddress",
@@ -94,8 +94,7 @@
     "sameAs": [
     "https://goo.gl/maps/wzcTwDqzwWAUU2CB8",
     "https://www.psychologytoday.com/us/therapists/montgomery-lyons-ithaca-ny/969384",
-    "https://www.linkedin.com/in/montgomery-lyons-psy-d-69b034199/",
-    "https://lyons.chat/"
+    "https://www.linkedin.com/in/montgomery-lyons-psy-d-69b034199/"
     ]
   }
   </script>

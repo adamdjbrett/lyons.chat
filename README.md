@@ -1,4 +1,4 @@
-# [Lyons Psychological Services](https://www.lyonspsychologicalservices.com/)
+# [Lyons Psychological Services](https://lyonsbehavioralservices.com/)
 
 [![Deploy to xmit](https://github.com/adamdjbrett/lyons-1/actions/workflows/xmit-deploy.yml/badge.svg?branch=master)](https://github.com/adamdjbrett/lyons-1/actions/workflows/xmit-deploy.yml)
 

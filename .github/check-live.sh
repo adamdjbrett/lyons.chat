@@ -3,7 +3,7 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.lyonspsychologicalservices.com
+site=https://lyonsbehavioralservices.com
 
 check_url() {
   local url=$1 expected=$2 actual status
@@ -24,11 +24,13 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://lyonspsychologicalservices.com/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url 'https://www.lyonsbehavioralservices.com/legal/?check=deploy' "301 $site/legal/?check=deploy" || return 1
   check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/lyons-1/master' || return 1
   check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/lyons-1/master' || return 1
   check_url "$site/" '200 ' || return 1
-  grep -Fq "$site" "$work/body" || { echo "Production URL missing from homepage"; return 1; }
+  grep -Fq "rel=\"canonical\" href=\"$site/\"" "$work/body" || { echo "Unexpected homepage canonical"; return 1; }
+  check_url "$site/legal/" '200 ' || return 1
+  grep -Fq "$site/legal/" "$work/body" || { echo "Unexpected privacy page URL"; return 1; }
   check_url "$site/xmit-release.txt" '200 ' || return 1
   grep -Fxq "$GITHUB_SHA" "$work/body" || { echo "Live release differs from $GITHUB_SHA"; return 1; }
 }
