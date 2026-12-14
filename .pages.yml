@@ -1,0 +1,475 @@
+---
+media:
+  input: public/assets/img
+  output: "/assets/img"
+content:
+- name: metadata
+  label: Metadata
+  type: file
+  path: _data/metadata.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: url
+    label: URL
+    type: string
+  - name: language
+    label: Language
+    type: string
+  - name: locale
+    label: Locale
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: favicon
+    label: Favicon
+    type: image
+  - name: metasocial
+    label: Metasocial
+    type: object
+    fields:
+    - name: facebook
+      label: Facebook
+      type: string
+    - name: twitter
+      label: Twitter
+      type: string
+    - name: tweet
+      label: Tweet
+      type: string
+  - name: google_analytics
+    label: Google Analytics
+    type: string
+  - name: author
+    label: Author
+    type: object
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: email
+      label: Email
+      type: string
+    - name: url
+      label: URL
+      type: string
+- name: navbar
+  label: Navbar
+  type: file
+  path: _data/navbar.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: logo
+    label: Logo
+    type: image
+  - name: item
+    label: Navigation Items
+    type: object
+    list: true
+    fields:
+    - name: nav
+      label: Navigation Text
+      type: string
+    - name: url
+      label: URL
+      type: string
+- name: header
+  label: Header
+  type: file
+  path: _data/header.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: text
+    label: Text
+    type: string
+  - name: button
+    label: Button Text
+    type: string
+  - name: buttonlink
+    label: Button Link
+    type: string
+- name: services
+  label: Services
+  type: file
+  path: _data/services.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: text
+    label: Text
+    type: text
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: services
+  - name: list
+    label: Service List
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: desc
+      label: Description
+      type: text
+    - name: icon
+      label: Icon
+      type: string
+- name: portfolio
+  label: Portfolio
+  type: file
+  path: _data/portfolio.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: text
+    label: Text
+    type: text
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: portfolio
+  - name: closebutton
+    label: Close Button Text
+    type: string
+- name: portfolios
+  label: Portfolio Article
+  type: collection
+  path: content/portfolio
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: subtitle
+    label: Subtitle
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: alt
+    label: ALT Image
+    type: string
+  - name: caption
+    label: Caption
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: subtitle
+      label: Sub Title
+      type: string
+    - name: thumbnail
+      label: Thumbnail
+      type: image
+  - name: body
+    label: Body
+    type: rich-text
+  filename: "{primary}.md"
+- name: about
+  label: About
+  type: file
+  path: _data/about.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: text
+    label: Text
+    type: string
+  - name: body
+    label: Body
+    type: rich-text
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: about
+  - name: images
+    label: Images
+    type: object
+    list: true
+    fields:
+    - name: image
+      label: Image
+      type: image
+    - name: alt
+      label: Alt Text
+      type: string
+- name: faq
+  label: FAQ
+  type: file
+  path: _data/faq.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: faq
+  - name: intro
+    label: Intro
+    type: string
+  - name: items
+    label: FAQ Items
+    type: object
+    list: true
+    fields:
+    - name: question
+      label: Question
+      type: string
+    - name: sort
+      label: Sort Order
+      type: number
+    - name: answer
+      label: Answer
+      type: rich-text
+- name: timeline
+  label: Timeline
+  type: file
+  path: _data/timeline.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: text
+    label: Text
+    type: string
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: timeline
+  - name: events
+    label: Timeline Events
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: year
+      label: Year
+      type: string
+    - name: desc
+      label: Description
+      type: text
+    - name: image
+      label: Image
+      type: image
+    - name: alt
+      label: Alt Text
+      type: string
+    - name: align
+      label: Align
+      type: select
+      options:
+        values:
+        - left
+        - right
+  - name: end
+    label: End Text
+    type: string
+- name: team
+  label: Team
+  type: file
+  path: _data/team.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: text
+    label: Text
+    type: string
+  - name: subtext
+    label: Subtext
+    type: text
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: team
+  - name: people
+    label: Team Members
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: role
+      label: Role
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: social
+      label: Social Links
+      type: object
+      list: true
+      fields:
+      - name: url
+        label: URL
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+- name: clients
+  label: Clients
+  type: file
+  path: _data/clients.yaml
+  fields:
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: clients
+  - name: list
+    label: Client List
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: url
+      label: URL
+      type: string
+    - name: logo
+      label: Logo
+      type: image
+- name: contact
+  label: Contact
+  type: file
+  path: _data/contact.yaml
+  fields:
+  - name: section
+    label: Section
+    type: string
+    hidden: true
+    default: contact
+  - name: title
+    label: Title
+    type: string
+  - name: text
+    label: Text
+    type: text
+  - name: name
+    label: Name Label
+    type: string
+  - name: email
+    label: Email Label
+    type: string
+  - name: message
+    label: Message Label
+    type: string
+  - name: phone
+    label: Phone Label
+    type: string
+  - name: submit
+    label: Submit Button Text
+    type: string
+  - name: formspree
+    label: Formspree URL
+    type: string
+  - name: subject
+    label: Subject
+    type: string
+  - name: name-validation
+    label: Name Validation Message
+    type: string
+  - name: email-validation
+    label: Email Validation Message
+    type: string
+  - name: message-validation
+    label: Message Validation Message
+    type: string
+  - name: phone-validation
+    label: Phone Validation Message
+    type: string
+  - name: footer
+    label: Footer
+    type: object
+    fields:
+    - name: legal
+      label: Legal Text
+      type: string
+    - name: credits
+      label: Credits Text
+      type: string
+    - name: social
+      label: Social Links
+      type: object
+      list: true
+      fields:
+      - name: url
+        label: URL
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+- name: footer
+  label: Footer
+  type: file
+  path: _data/footer.yaml
+  fields:
+  - name: legal
+    label: Legal
+    type: object
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: url
+      label: URL
+      type: string
+  - name: credits
+    label: Credits
+    type: object
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: url
+      label: URL
+      type: string
+  - name: maintain
+    label: Maintain
+    type: object
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: dev
+      label: Developer
+      type: string
+    - name: url
+      label: URL
+      type: string
+  - name: social
+    label: Social Links
+    type: object
+    list: true
+    fields:
+    - name: url
+      label: URL
+      type: string
+    - name: icon
+      label: Icon
+      type: string
