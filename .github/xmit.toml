@@ -2,5 +2,5 @@
 
 [[redirects]]
 from = "^/admin(/(index[.]html)?)?$"
-to = "https://app.pagescms.org/github/adamdjbrett/lyons-1/master"
+to = "https://app.pagescms.org/github/adamdjbrett/lyons.chat/master"
 permanent = true

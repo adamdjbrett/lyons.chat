@@ -1,7 +1,7 @@
 # local_backend: true
 backend:
   name: git-gateway
-  repo: adamdjbrett/lyons-1
+  repo: adamdjbrett/lyons.chat
   branch: main
 media_folder: 'public'
 collections:

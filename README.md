@@ -1,6 +1,6 @@
 # [Lyons Psychological Services](https://lyonspsychologicalservices.com/)
 
-[![Deploy to xmit](https://github.com/adamdjbrett/lyons-1/actions/workflows/xmit-deploy.yml/badge.svg?branch=master)](https://github.com/adamdjbrett/lyons-1/actions/workflows/xmit-deploy.yml)
+[![Deploy to xmit](https://github.com/adamdjbrett/lyons.chat/actions/workflows/xmit-deploy.yml/badge.svg?branch=master)](https://github.com/adamdjbrett/lyons.chat/actions/workflows/xmit-deploy.yml)
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/16d7c57f-2916-4e1e-b9b7-54be28cc7451/deploy-status)](https://app.netlify.com/sites/lyons-1/deploys)
 
@@ -27,7 +27,7 @@ Contact Me
 
 Clone repo
 ```
-git clone https://github.com/adamdjbrett/lyons-1.git
+git clone https://github.com/adamdjbrett/lyons.chat.git
 ```
 
 ### Installation & run project
