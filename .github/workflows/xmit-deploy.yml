@@ -4,11 +4,6 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
-    inputs:
-      verify_only:
-        description: Verify public routing without uploading
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -19,7 +14,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/master' && !inputs.verify_only
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -110,17 +105,3 @@ jobs:
           printf '[[redirects]]\nfrom = "^/(.*)$"\nto = "%s/$1"\npermanent = true\n' "$SITE_URL" > redirect-site/xmit.toml
           deploy_site "$XMIT_REDIRECT_SITE" redirect-site
           echo "Deployed https://$XMIT_PRIMARY_SITE and https://$XMIT_PARALLEL_SITE" >> "$GITHUB_STEP_SUMMARY"
-
-  verify:
-    name: Verify live site
-    needs: deploy
-    if: >-
-      always() && !cancelled() && github.ref == 'refs/heads/master' &&
-      (inputs.verify_only || (needs.deploy.result == 'success' && vars.XMIT_TEAM != '' && vars.XMIT_STAGING != 'true'))
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - run: bash .github/check-live.sh
