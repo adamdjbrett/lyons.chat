@@ -3,7 +3,8 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://lyonsbehavioralservices.com
+site=https://lyonspsychologicalservices.com
+host=${site#https://}
 
 # Cloudflare sometimes challenges Actions runners. Keep public redirect
 # assertions mandatory. For challenged content, verify the TLS origin separately.
@@ -16,7 +17,7 @@ check_url() {
        grep -iq '^cf-ray:' "$work/headers"; then
       used_origin=true
       echo "::warning::Cloudflare returned 403 for $url on this runner. Checking xmit directly. Verify public access separately."
-      actual=$(curl -sS --connect-to "lyonsbehavioralservices.com:443:268.xmit.co:443" \
+      actual=$(curl -sS --connect-to "$host:443:268.xmit.co:443" \
         --connect-timeout 5 --max-time 10 -o "$work/body" -w '%{http_code} %{redirect_url}' "$url") || return 1
     fi
     if [[ "$actual" != "$expected" ]]; then
@@ -34,7 +35,16 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://www.lyonsbehavioralservices.com/legal/?check=deploy' "301 $site/legal/?check=deploy" || return 1
+  local from actual
+  # Every other Lyons name must end at the primary site, whoever redirects it.
+  for from in www.lyonspsychologicalservices.com lyonsbehavioralservices.com www.lyonsbehavioralservices.com; do
+    actual=$(curl -sS -L --max-redirs 5 --connect-timeout 5 --max-time 20 -o /dev/null -w '%{url_effective}' "https://$from/legal/") || return 1
+    [[ "$actual" == "$site/legal/" ]] || { echo "https://$from/legal/ ended at $actual (expected $site/legal/)"; return 1; }
+  done
+  # lyons.chat carries the same build on xmit.
+  actual=$(curl -sS --connect-to 'lyons.chat:443:268.xmit.co:443' --connect-timeout 5 --max-time 10 -o "$work/body" \
+    -w '%{http_code}' https://lyons.chat/xmit-release.txt) || return 1
+  [[ "$actual" == 200 ]] && grep -Fxq "$GITHUB_SHA" "$work/body" || { echo "lyons.chat does not serve $GITHUB_SHA on xmit"; return 1; }
   check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/lyons-1/master' || return 1
   check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/lyons-1/master' || return 1
   check_url "$site/" '200 ' || return 1
